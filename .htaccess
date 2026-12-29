@@ -1,0 +1,16 @@
+# Clean page addresses: rideview.in/about instead of rideview.in/about.html
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# Old .html addresses go to the clean ones
+RewriteCond %{THE_REQUEST} \s/+index\.html[\s?]
+RewriteRule ^index\.html$ / [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+[a-z-]+\.html[\s?]
+RewriteRule ^(about|our-network|contact|advertising-opportunities|privacy-policy|terms)\.html$ /$1 [R=301,L]
+
+# A slash at the end would break the page's relative links
+RewriteRule ^(about|our-network|contact|advertising-opportunities|privacy-policy|terms)/$ /$1 [R=301,L]
+
+# Serve the page file for the clean address
+RewriteRule ^(about|our-network|contact|advertising-opportunities|privacy-policy|terms)$ $1.html [L]
+</IfModule>

@@ -1,6 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
+  "cleanUrls": true,
   "functions": { "api/send.js": { "maxDuration": 25 } },
   "rewrites": [{ "source": "/send.php", "destination": "/api/send" }]
 }

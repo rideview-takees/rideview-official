@@ -1,2 +1,4 @@
 # PHP does not run on Vercel; vercel.json sends /send.php to api/send.js instead
 send.php
+# Clean addresses for Hostinger; on Vercel cleanUrls in vercel.json does this
+.htaccess
